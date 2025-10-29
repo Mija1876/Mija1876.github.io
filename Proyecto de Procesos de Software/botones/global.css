@@ -1,0 +1,228 @@
+/* 🥖 SISTEMA DE GESTIÓN PANADERÍA
+   Estilo profesional con tonos cálidos (naranja, dorado y marrón)
+   Autor: ChatGPT
+------------------------------------------------------------ */
+
+:root {
+  --primary-color: #e7a04e; /* dorado pan */
+  --primary-hover: #d88b36; /* dorado más fuerte */
+  --accent-color: #8c6239; /* marrón café */
+  --bg-color: #fffaf3; /* fondo cálido */
+  --card-bg: #fff3e0; /* fondo de tarjetas */
+  --text-color: #4b2e05; /* marrón oscuro */
+  --muted-color: #8b7355; /* marrón claro */
+  --highlight-color: #f6c67b; /* amarillo suave */
+  --radius: 12px;
+  --shadow: 0 4px 10px rgba(140, 98, 57, 0.15);
+  --transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🔹 GENERAL */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h2, h4 {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* 🔹 HEADER */
+header {
+  background: linear-gradient(135deg, #fff3e0, #fde1b2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-color);
+}
+
+header a.btn {
+  font-weight: 500;
+  border-radius: var(--radius);
+  transition: var(--transition);
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+}
+
+header a.btn:hover {
+  background: var(--primary-hover);
+  color: #fff !important;
+}
+
+/* 🔹 TARJETAS PRINCIPALES */
+.card {
+  border: none;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-title {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* 🔹 BOTONES */
+.btn {
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: #fff8ee;
+  border-color: #f1c27d;
+  color: var(--accent-color);
+}
+
+.btn-secondary:hover {
+  background-color: #f1c27d;
+  color: #fff;
+}
+
+/* 🔹 MENÚ PRINCIPAL */
+.menu-grid a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #f1c27d, #e7a04e);
+  color: white;
+  padding: 25px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: 0 5px 15px rgba(231, 160, 78, 0.3);
+}
+
+.menu-grid a span {
+  font-size: 2.3rem;
+  margin-bottom: 8px;
+}
+
+.menu-grid a:hover {
+  background: linear-gradient(145deg, #e0953c, #cc7e2a);
+  transform: translateY(-5px);
+}
+
+/* 🔹 NOTIFICACIONES */
+.notifications {
+  background: #fff7ea;
+  border-left: 6px solid var(--primary-color);
+  border-radius: var(--radius);
+  padding: 15px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.notifications h5 {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* 🔹 AVATAR */
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid var(--primary-color);
+  object-fit: cover;
+  background: #fff;
+}
+
+/* 🔹 FOOTER */
+footer {
+  background: linear-gradient(90deg, #f7e0b2, #f1c27d);
+  border-top: 1px solid #e3b873;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 0;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+}
+
+.bottom-nav a {
+  color: var(--accent-color);
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.bottom-nav a.active {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+.bottom-nav a:hover {
+  background: #f1c27d;
+  color: #fff;
+}
+
+/* 🔹 RESPONSIVO */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .bottom-nav {
+    gap: 15px;
+  }
+
+  .avatar {
+    width: 90px;
+    height: 90px;
+  }
+}

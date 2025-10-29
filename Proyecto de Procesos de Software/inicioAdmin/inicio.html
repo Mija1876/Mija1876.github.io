@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inicio - Sistema de Gestión Panadera</title>
+ <script>src:inicio.js</script>
+
+  <!-- ✅ Bootstrap 5.3 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Ícono opcional -->
+  <link rel="icon" href="../img/logo de usuario con .png">
+
+  <!-- Estilos personalizados -->
+  <style>
+    body {
+      background-color: #fdf8e3;
+      font-family: "Poppins", Arial, sans-serif;
+      color: #4b3a2a;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-card {
+      background: #fff8d1;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #bfae8c;
+      object-fit: cover;
+    }
+
+    .details p {
+      margin: 5px 0;
+    }
+
+    .settings-btn {
+      background: #fff;
+      border: 1px solid #d1c9a6;
+      border-radius: 10px;
+      padding: 10px 15px;
+      transition: 0.3s;
+    }
+
+    .settings-btn:hover {
+      background: #f6efce;
+    }
+
+    .notifications {
+      background: #fff;
+      border-left: 5px solid #f3c623;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .menu-grid a {
+      text-decoration: none;
+      background: #d8aeb0;
+      color: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      display: block;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .menu-grid a:hover {
+      background: #c99da0;
+      transform: translateY(-5px);
+    }
+
+    .menu-grid span {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #e8e3b5;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      border-top: 1px solid #bfae8c;
+      padding: 10px 0;
+    }
+
+    .bottom-nav a {
+      color: #4b3a2a;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .bottom-nav a.active {
+      background: #6753b5;
+      color: #fff;
+    }
+
+    .bottom-nav a:hover {
+      background: #dcd4a6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container my-4 mb-5">
+    <!-- Header del usuario -->
+    <header class="user-card d-flex flex-column flex-md-row align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-4">
+        <img src="../img/logo de usuario con .png" alt="Usuario" class="avatar" />
+        <div class="details">
+          <p><strong>NOMBRE:</strong> Topoyiyo</p>
+          <p><strong>EDAD:</strong> 20</p>
+          <p><strong>ROL:</strong> Gerente</p>
+          <p><strong>COLOR FAVORITO:</strong> Verde</p>
+        </div>
+      </div>
+      <button class="settings-btn mt-3 mt-md-0">
+        ⚙️ Configuración
+      </button>
+    </header>
+
+    <!-- Notificaciones -->
+    <section class="notifications">
+      <h5 class="fw-bold">NOTIFICACIONES:</h5>
+      <p class="mb-0">⚠️ <strong>Alerta:</strong> Harina baja (5kg)</p>
+    </section>
+
+    <!-- Menú principal -->
+    <main class="menu-grid row g-4">
+      <div class="col-6 col-md-4">
+        <a href="../botones/compras.html"><span>🛒</span> Compras</a>
+      </div>
+      <div class="col-6 col-md-4">
+        <a href="../botones/inventario.html"><span>📦</span> Inventario</a>
+      </div>
+      <div class="col-6 col-md-4">
+        <a href="../botones/Produccion.html"><span>🧁</span> Producción</a>
+      </div>
+      <div class="col-6 col-md-4">
+        <a href="../botones/ventas.html"><span>💵</span> Ventas</a>
+      </div>
+      <div class="col-6 col-md-4">
+        <a href="../botones/reportes.html"><span>📊</span> Reportes</a>
+      </div>
+      <div class="col-6 col-md-4">
+        <a href="../botones/configuracion.html"><span>⚙️</span> Configuración</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="bottom-nav d-flex justify-content-center gap-3">
+      
+      <a href="../botones/Produccion.html"><span>🧁</span> Producción</a>
+      <a href="../botones/ventas.html"><span>💵</span> Ventas</a>
+    </div>
+  </footer>
+
+</body>
+</html>

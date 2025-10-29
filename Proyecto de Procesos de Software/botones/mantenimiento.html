@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mantenimiento - Sistema de Gestión Panadera</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="container my-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center bg-white p-3 rounded shadow-sm">
+      <h2 class="mb-3 mb-md-0 text-brown">🛠️ Mantenimiento</h2>
+      
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="container my-4">
+
+    <!-- Estado general de equipos -->
+    <section class="mb-4">
+      <h5 class="fw-bold text-brown mb-3">⚙️ Estado General de Equipos</h5>
+      <div class="row g-3">
+        <div class="col-md-3 col-6">
+          <div class="card text-center shadow-sm border-0 bg-success bg-opacity-25">
+            <div class="card-body">
+              <h6>Horno Industrial</h6>
+              <p class="text-success fw-bold mb-0">✅ Operativo</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card text-center shadow-sm border-0 bg-warning bg-opacity-25">
+            <div class="card-body">
+              <h6>Amasadora</h6>
+              <p class="text-warning fw-bold mb-0">🕒 Mantenimiento pronto</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card text-center shadow-sm border-0 bg-danger bg-opacity-25">
+            <div class="card-body">
+              <h6>Batidora</h6>
+              <p class="text-danger fw-bold mb-0">❌ Averiada</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card text-center shadow-sm border-0 bg-success bg-opacity-25">
+            <div class="card-body">
+              <h6>Refrigeradora</h6>
+              <p class="text-success fw-bold mb-0">✅ Operativa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de mantenimientos -->
+    <section>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-brown">📋 Historial y Programación de Mantenimiento</h5>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalMantenimiento">
+          ➕ Nuevo Registro
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-warning">
+            <tr>
+              <th>Equipo</th>
+              <th>Tipo</th>
+              <th>Fecha</th>
+              <th>Técnico</th>
+              <th>Estado</th>
+              <th>Observaciones</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Batidora</td>
+              <td>Correctivo</td>
+              <td>20/10/2025</td>
+              <td>Juan Pérez</td>
+              <td><span class="badge bg-danger">Pendiente</span></td>
+              <td>Motor con falla eléctrica</td>
+              <td>
+                <button class="btn btn-sm btn-outline-warning">Editar</button>
+                <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Horno Industrial</td>
+              <td>Preventivo</td>
+              <td>10/10/2025</td>
+              <td>Ana López</td>
+              <td><span class="badge bg-success">Completado</span></td>
+              <td>Limpieza general y revisión de termostato</td>
+              <td>
+                <button class="btn btn-sm btn-outline-warning">Editar</button>
+                <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Nuevo Mantenimiento -->
+  <div class="modal fade" id="modalMantenimiento" tabindex="-1" aria-labelledby="modalMantenimientoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-warning bg-opacity-25">
+          <h5 class="modal-title fw-bold text-brown" id="modalMantenimientoLabel">Registrar Nuevo Mantenimiento</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="equipo" class="form-label">Equipo</label>
+              <select id="equipo" class="form-select" required>
+                <option selected disabled>Seleccionar equipo</option>
+                <option>Horno Industrial</option>
+                <option>Amasadora</option>
+                <option>Batidora</option>
+                <option>Refrigeradora</option>
+                <option>Molino</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="tipo" class="form-label">Tipo de mantenimiento</label>
+              <select id="tipo" class="form-select" required>
+                <option>Preventivo</option>
+                <option>Correctivo</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="fecha" class="form-label">Fecha programada</label>
+              <input type="date" class="form-control" id="fecha" required>
+            </div>
+            <div class="mb-3">
+              <label for="tecnico" class="form-label">Técnico responsable</label>
+              <input type="text" class="form-control" id="tecnico" required>
+            </div>
+            <div class="mb-3">
+              <label for="obs" class="form-label">Observaciones</label>
+              <textarea class="form-control" id="obs" rows="3" placeholder="Descripción breve del mantenimiento..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Guardar Registro</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="bottom-nav d-flex justify-content-center gap-3">
+      
+      <a href="../compras/compras.html"><span>🛒</span> Compras</a>
+      <a href="../inventario/inventario.html"><span>📦</span> Inventario</a>
+      <a href="../mantenimiento/mantenimiento.html" class="active"><span>🛠️</span> Mantenimiento</a>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
